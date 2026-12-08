@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DTM作曲支援ラボ - コード進行と伴奏を自動生成してMIDIで書き出す作曲ツール</title>
+    <meta
+      name="description"
+      content="メロディは浮かぶけどコードが付けられない、作曲初心者のための無料Webアプリ。雰囲気や王道進行などの有名コード進行を選ぶと、コード進行・伴奏・ドラム・ベースを自動生成。度数表記や解説で仕組みを学びながら、MIDIでDAWへ書き出せます。"
+    />
+    <!-- 知り合い公開版: 本家サイトと内容が重複するため検索エンジンに載せない -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#009944" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;800&family=M+PLUS+1p:wght@500;700;800&display=swap" rel="stylesheet" />
+
+    <!-- OGP / Twitterカード -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DTM作曲支援ラボ - コード進行と伴奏を自動生成してMIDIで書き出す作曲ツール" />
+    <meta
+      property="og:description"
+      content="メロディは浮かぶけどコードが付けられない、作曲初心者のための無料Webアプリ。雰囲気や王道進行などの有名コード進行を選ぶと、コード進行・伴奏・ドラム・ベースを自動生成。度数表記や解説で仕組みを学びながら、MIDIでDAWへ書き出せます。"
+    />
+    <meta property="og:image" content="https://shig-dtm.github.io/dtm-lab/og/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://shig-dtm.github.io/dtm-lab/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DTM作曲支援ラボ - コード進行と伴奏を自動生成してMIDIで書き出す作曲ツール" />
+    <meta
+      name="twitter:description"
+      content="メロディは浮かぶけどコードが付けられない人へ。雰囲気や有名コード進行を選ぶと、コード進行・伴奏・ドラム・ベースを自動生成し、MIDIでDAWへ書き出せる無料の作曲支援アプリ。"
+    />
+
+    <!-- iOS Safari PWA対応 -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="DTM作曲支援ラボ" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%icons/icon.svg" />
+    <link rel="manifest" href="%BASE_URL%manifest.json" />
+  </head>
+  <body class="bg-surface-950">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

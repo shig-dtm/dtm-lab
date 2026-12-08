@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * ライトモード対応: 色トークンはすべてCSS変数（RGB成分、"R G B"形式）で定義し、
+ * tailwind.config.js側でrgb(var(--color-xxx) / <alpha-value>)として参照する。
+ * デフォルト（:root）はこれまで通りのダークテーマ。[data-theme="light"]が
+ * 付いている間だけライトテーマの値に差し替わる（Header.tsxのテーマ切替ボタンが
+ * documentElementへdata-theme属性を付け外しし、localStorageへ選択を保存する）。
+ */
+:root {
+  --color-surface-950: 12 31 22;
+  --color-surface-900: 18 41 29;
+  --color-surface-800: 26 53 39;
+  --color-surface-700: 42 74 56;
+  --color-surface-600: 60 96 75;
+  --color-surface-500: 90 120 100;
+
+  --color-slate-100: 243 238 228;
+  --color-slate-200: 228 222 210;
+  --color-slate-300: 205 198 185;
+  --color-slate-400: 165 158 145;
+  --color-slate-500: 135 128 116;
+  --color-slate-600: 105 100 90;
+  --color-slate-900: 12 31 22;
+
+  --color-cyan-accent: 62 194 122;
+  --color-amber-accent: 240 160 82;
+  --color-pink-accent: 244 143 177;
+}
+
+:root[data-theme='light'] {
+  --color-surface-950: 251 244 234;
+  --color-surface-900: 255 255 255;
+  --color-surface-800: 247 240 228;
+  --color-surface-700: 230 218 198;
+  --color-surface-600: 205 191 168;
+  --color-surface-500: 168 154 132;
+
+  --color-slate-100: 50 50 50;
+  --color-slate-200: 64 60 56;
+  --color-slate-300: 85 80 74;
+  --color-slate-400: 107 99 88;
+  --color-slate-500: 130 122 110;
+  --color-slate-600: 150 142 130;
+  --color-slate-900: 244 235 221;
+
+  --color-cyan-accent: 0 153 68;
+  --color-amber-accent: 217 119 43;
+  --color-pink-accent: 214 69 110;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* height ではなく min-height にする: アプリの中身が画面より長くなったとき #root も伸びるようにし、
+   index.html で #root の直後に置いている静的な紹介セクション（guide/plugin.ts）と重ならないようにする。 */
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: rgb(var(--color-surface-950));
+  color: rgb(var(--color-slate-100));
+  /* デザイン試作: プロセカで使われるロダンに近い無料フォント（M PLUS 1p）と、広めの字間 */
+  font-family: 'M PLUS 1p', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', Meiryo, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glossary-term {
+  border-bottom: 1px dotted theme('colors.cyan.accent');
+  cursor: help;
+}
+
+::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: theme('colors.surface.700');
+  border-radius: 9999px;
+}
